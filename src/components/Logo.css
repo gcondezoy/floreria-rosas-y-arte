@@ -1,0 +1,56 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+.logo__mark {
+  width: 44px;
+  height: 44px;
+  flex: none;
+}
+.logo__word {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+.logo__name {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 600;
+  color: var(--rose);
+  letter-spacing: 0.005em;
+}
+.logo__name em {
+  font-style: normal;
+  font-weight: 500;
+  color: var(--leaf);
+}
+.logo__sub {
+  font-family: var(--font-sans);
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.44em;
+  text-transform: uppercase;
+  color: var(--leaf);
+  margin-top: 3px;
+  padding-left: 2px;
+}
+.logo--on-dark .logo__name {
+  color: #ffffff;
+}
+.logo--on-dark .logo__name em {
+  color: #7fd992;
+}
+.logo--on-dark .logo__sub {
+  color: #f5c9c0;
+}
+
+@media (max-width: 420px) {
+  .logo__name {
+    font-size: 1.35rem;
+  }
+  .logo__mark {
+    width: 38px;
+    height: 38px;
+  }
+}

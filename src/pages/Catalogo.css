@@ -1,0 +1,91 @@
+.page-head {
+  padding-block: clamp(2.5rem, 6vw, 4.25rem) 0;
+  text-align: center;
+}
+.page-head h1 {
+  margin: 0.4rem auto 0;
+  max-width: 18ch;
+}
+.page-head__lead {
+  margin: 1.1rem auto 0;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  justify-content: center;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+.filter {
+  padding: 0.6rem 1.25rem;
+  border-radius: var(--r-pill);
+  border: 1.5px solid var(--line-strong);
+  background: transparent;
+  color: var(--ink-soft);
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+.filter:hover {
+  border-color: var(--rose);
+  color: var(--rose);
+  transform: translateY(-1px);
+}
+.filter.is-active {
+  background: var(--wine);
+  border-color: var(--wine);
+  color: #fff;
+}
+
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+.cat-note {
+  margin-top: 2.5rem;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.cat-cta {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  color: #fff;
+  background: linear-gradient(135deg, var(--rose) 0%, var(--wine) 100%);
+  border-radius: 26px;
+  padding: clamp(2.5rem, 6vw, 4rem) clamp(1.5rem, 5vw, 3.5rem);
+  box-shadow: var(--shadow);
+}
+.cat-cta h2 {
+  color: #fff;
+}
+.cat-cta p {
+  margin: 1rem auto 2rem;
+  max-width: 46ch;
+  color: #ffe4de;
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+@media (max-width: 900px) {
+  .cat-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 640px) {
+  .cat-grid {
+    grid-template-columns: 1fr;
+    max-width: 400px;
+    margin-inline: auto;
+  }
+}

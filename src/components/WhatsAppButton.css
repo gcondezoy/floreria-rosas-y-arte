@@ -1,0 +1,73 @@
+.wa-float {
+  position: fixed;
+  right: clamp(1rem, 3vw, 2rem);
+  bottom: clamp(1rem, 3vw, 2rem);
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  height: 60px;
+  padding: 0 15px;
+  border-radius: var(--r-pill);
+  background: #1faf54;
+  color: #fff;
+  box-shadow: 0 16px 34px -12px rgba(31, 175, 84, 0.6);
+  overflow: hidden;
+  transition:
+    transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.3s ease,
+    background 0.3s ease;
+}
+.wa-float svg {
+  flex: none;
+}
+.wa-float__label {
+  font-size: 0.95rem;
+  font-weight: 500;
+  max-width: 0;
+  opacity: 0;
+  white-space: nowrap;
+  transition:
+    max-width 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.3s ease,
+    margin 0.4s ease;
+}
+.wa-float:hover {
+  background: #178a42;
+  transform: translateY(-2px);
+}
+.wa-float:hover .wa-float__label,
+.wa-float:focus-visible .wa-float__label {
+  max-width: 220px;
+  opacity: 1;
+  margin-left: 10px;
+  margin-right: 4px;
+}
+
+/* Pulso sutil para llamar la atención */
+.wa-float::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 0 0 rgba(31, 175, 84, 0.5);
+  animation: wa-pulse 2.6s ease-out infinite;
+  pointer-events: none;
+}
+@keyframes wa-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(31, 175, 84, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 16px rgba(31, 175, 84, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(31, 175, 84, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wa-float::after {
+    animation: none;
+  }
+}

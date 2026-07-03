@@ -1,0 +1,128 @@
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(1.75rem, 4vw, 3rem);
+  align-items: start;
+}
+
+/* Formulario */
+.contact-form {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  box-shadow: var(--shadow-sm);
+  padding: clamp(1.5rem, 3.5vw, 2.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+}
+.contact-form h2 {
+  font-size: 1.9rem;
+}
+.contact-form__hint {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-top: -0.4rem;
+}
+.contact-form .btn {
+  margin-top: 0.4rem;
+}
+.contact-form__ok {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  background: rgba(53, 169, 74, 0.1);
+  color: var(--leaf);
+  border-radius: var(--r-input);
+  padding: 0.85rem 1rem;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+.contact-form__ok svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+/* Información */
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  padding: 0.6rem 0.2rem;
+}
+.contact-item__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--cream);
+  color: var(--rose);
+}
+.contact-item span strong {
+  display: block;
+  font-weight: 500;
+  color: var(--wine);
+  margin-bottom: 2px;
+}
+.contact-item > span {
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+.contact-hours-row {
+  display: block;
+  font-size: 0.94rem;
+}
+
+.contact-social {
+  display: flex;
+  gap: 0.6rem;
+  padding: 0.4rem 0.2rem 0.2rem;
+}
+.contact-social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1.5px solid var(--line-strong);
+  color: var(--wine);
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+.contact-social a:hover {
+  background: var(--wine);
+  color: #fff;
+  border-color: var(--wine);
+  transform: translateY(-2px);
+}
+
+.contact-map {
+  margin-top: 0.6rem;
+  border-radius: var(--r-card);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+}
+.contact-map iframe {
+  width: 100%;
+  height: 260px;
+  border: 0;
+  display: block;
+}
+
+@media (max-width: 860px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+}
